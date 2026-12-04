@@ -128,9 +128,7 @@ abstract contract ReceiverTemplate is IReceiver, Ownable {
         bytes32 hash = sha256(bytes(name));
         bytes memory hexString = _bytesToHexString(abi.encodePacked(hash));
         bytes memory first10 = new bytes(10);
-        for (uint256 i = 0; i < 10; i++) {
-            first10[i] = hexString[i];
-        }
+        for (uint256 i = 0; i < 10; i++) first10[i] = hexString[i];
         _expectedWorkflowName = bytes10(first10);
         emit ExpectedWorkflowNameUpdated(previousName, _expectedWorkflowName);
     }
